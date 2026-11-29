@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- README demo: the GIF now shows what the kit adds to the developer
+  experience, its skills in the Claude Code `/` menu (`docs/skills.gif`,
+  recorded by `docs/record_skills.py`). The install GIF and its script
+  `docs/demo.sh` are removed.
+
 ## [1.0.0] - 2026-11-29
 
 First public release.

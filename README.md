@@ -6,7 +6,7 @@ Make your AI coding agent an Odoo POS developer: agents, skills and a review aga
 [![Release](https://img.shields.io/github/v/release/parp-odoo/pos-agent-kit)](https://github.com/parp-odoo/pos-agent-kit/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-<p align="center"><img src="docs/demo.gif" alt="pos-agent-kit demo: install.sh links the skills as /commands and writes AGENTS.md" width="800"></p>
+<p align="center"><img src="docs/skills.gif" alt="pos-agent-kit demo: the Claude Code / menu lists /odoo-git, /odoo-pos, /odoo-review, /odoo-security, /odoo-guidelines and /niche-review after install" width="800"></p>
 
 Run from your Odoo project root (the folder that holds `community/`):
 

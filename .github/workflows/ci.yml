@@ -19,8 +19,8 @@ jobs:
       - name: Install linters
         run: pip install ruff==0.17.6 shellcheck-py==0.11.0.1
       - name: ShellCheck
-        run: shellcheck install.sh docs/demo.sh tests/smoke.sh
+        run: shellcheck install.sh tests/smoke.sh
       - name: Ruff (syntax errors and pyflakes)
-        run: ruff check --isolated --select E9,F scripts/
+        run: ruff check --isolated --select E9,F scripts/ docs/
       - name: Smoke test install.sh
         run: bash tests/smoke.sh

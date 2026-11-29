@@ -3,6 +3,3 @@ scripts/pr_review_comments/data/
 __pycache__/
 *.pyc
 .env
-
-# Local recording of the demo (only docs/demo.gif is kept)
-docs/demo.cast

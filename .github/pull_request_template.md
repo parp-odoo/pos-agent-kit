@@ -5,7 +5,7 @@
 ## Checks
 
 - [ ] `bash tests/smoke.sh` passes
-- [ ] `shellcheck install.sh docs/demo.sh tests/smoke.sh` is clean
-- [ ] `ruff check --isolated --select E9,F scripts/` is clean
+- [ ] `shellcheck install.sh tests/smoke.sh` is clean
+- [ ] `ruff check --isolated --select E9,F scripts/ docs/` is clean
 - [ ] No files under `community/skills/` were edited (use `overrides/`)
 - [ ] `CHANGELOG.md` updated under `[Unreleased]` if users will notice the change

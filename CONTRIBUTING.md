@@ -19,8 +19,8 @@ review rules are all welcome.
 
    ```bash
    bash tests/smoke.sh                                  # install.sh end to end, in a temp dir
-   shellcheck install.sh docs/demo.sh tests/smoke.sh
-   ruff check --isolated --select E9,F scripts/
+   shellcheck install.sh tests/smoke.sh
+   ruff check --isolated --select E9,F scripts/ docs/
    ```
 
 4. **Open a pull request** against `master`, fill in the template, and
@@ -28,12 +28,10 @@ review rules are all welcome.
 
 ## Updating the demo GIF
 
-`docs/demo.gif` is recorded from `docs/demo.sh` (needs `asciinema` and `agg`):
-
-```bash
-asciinema rec -c "bash docs/demo.sh" --cols 104 --rows 22 docs/demo.cast
-agg --font-size 18 --theme monokai --last-frame-duration 4 docs/demo.cast docs/demo.gif
-```
+`docs/skills.gif` (the kit's skills in the Claude Code `/` menu) is recorded
+from a real session with `docs/record_skills.py`; its docstring has the exact
+commands. Check the frames before committing: no tokens, private paths or
+account details.
 
 ## Questions
 
