@@ -1,7 +1,21 @@
 # pos-agent-kit
 
-Agent instructions, skills and scripts for Odoo POS development, used on top of
-the community Odoo skills in `community/skills/` (read in place, never copied).
+Make your AI coding agent an Odoo POS developer: agents, skills and a review against your past PR comments, set up in one command.
+
+[![CI](https://github.com/parp-odoo/pos-agent-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/parp-odoo/pos-agent-kit/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/parp-odoo/pos-agent-kit)](https://github.com/parp-odoo/pos-agent-kit/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+<p align="center"><img src="docs/demo.gif" alt="pos-agent-kit demo: install.sh links the skills as /commands and writes AGENTS.md" width="800"></p>
+
+Run from your Odoo project root (the folder that holds `community/`):
+
+```bash
+git clone https://github.com/parp-odoo/pos-agent-kit && pos-agent-kit/install.sh --skills
+```
+
+It works on top of the community Odoo skills in `community/skills/` (read in
+place, never copied) with Claude Code, Codex or any agent that reads `AGENTS.md`.
 
 ## Contents
 
@@ -14,6 +28,8 @@ the community Odoo skills in `community/skills/` (read in place, never copied).
 | `skills/niche-review/` | Review against comments you received before |
 | `overrides/` | Your changes to community skills (`odoo-git.md`, `comments.md`) |
 | `scripts/pr_review_comments/` | Fetch/query PR review comments for niche-review |
+| `tests/smoke.sh` | Install smoke test (run by CI) |
+| `docs/` | Demo GIF and the script that records it, social preview image |
 
 ## Setup
 
@@ -55,3 +71,9 @@ the community Odoo skills in `community/skills/` (read in place, never copied).
   list them in `AGENTS.template.md`.
 - The template is not named `AGENTS.md` so harnesses don't load its
   placeholders as instructions.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the checks and open a
+pull request, and [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
+Questions go to [Discussions](https://github.com/parp-odoo/pos-agent-kit/discussions).

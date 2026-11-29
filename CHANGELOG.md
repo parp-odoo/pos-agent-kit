@@ -1,0 +1,37 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-11-29
+
+First public release.
+
+### Added
+
+- POS agents: `POS_AGENT` (POS development), `POS_TEST_AGENT` (POS tests) and
+  `WORKTREE_AGENT` (new Odoo worktree setup), with name and description.
+- Skills: `odoo-pos` (trace POS frontend/backend flows) and `niche-review`
+  (review a change against the review comments you received before).
+- `install.sh`: writes the project `AGENTS.md` from `AGENTS.template.md`,
+  detects the Odoo handle from an `@odoo.com` git email, links kit and
+  community skills as `/commands` (`--skills`), and sets up niche-review
+  (`--niche` / `--no-niche`).
+- Overrides of community skills: comment rules, POS naming rules and git
+  rules (draft pull requests by default, reference and link the breaking
+  commit, technical names in backticks in commit messages).
+- `scripts/pr_review_comments/`: fetch and query your PR review comments,
+  stdlib only, data kept local and git-ignored.
+- MIT license, contributing guide, issue and PR templates, CI (ShellCheck,
+  Ruff, install smoke test), demo GIF and social preview image.
+
+### Changed
+
+- Simplified the install and README; removed the unused `github_login`
+  setting.
+
+[Unreleased]: https://github.com/parp-odoo/pos-agent-kit/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/parp-odoo/pos-agent-kit/releases/tag/v1.0.0

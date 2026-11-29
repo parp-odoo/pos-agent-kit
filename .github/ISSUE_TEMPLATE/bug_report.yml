@@ -1,0 +1,41 @@
+name: Bug report
+description: The kit, an agent or a skill did something wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What the agent or script did, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The prompt or command you ran, and the relevant output (remove tokens and private paths).
+      placeholder: |
+        1. pos-agent-kit/install.sh --skills
+        2. Asked the agent: "..."
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Kit version or commit
+      description: "Output of: git -C pos-agent-kit describe --tags --always"
+    validations:
+      required: true
+  - type: input
+    id: odoo
+    attributes:
+      label: Odoo branch
+      placeholder: master, saas-19.1, 19.0, ...
+  - type: input
+    id: env
+    attributes:
+      label: Agent and OS
+      placeholder: Claude Code 2.x on Ubuntu 24.04, Codex on macOS 15, ...
+    validations:
+      required: true

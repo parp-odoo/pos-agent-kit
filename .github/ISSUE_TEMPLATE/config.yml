@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/parp-odoo/pos-agent-kit/discussions
+    about: Ask how to use the kit or share ideas in Discussions.
