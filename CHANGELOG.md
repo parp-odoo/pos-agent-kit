@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `AGENTS.template.md`: a *Reading runbot.odoo.com pages* section, mapping
+  runbot build, batch and error links to the JSON API, since the HTML pages
+  are not accessible to bots.
+
 ### Changed
 
 - README demo: the GIF now shows what the kit adds to the developer

@@ -70,6 +70,21 @@ the same files, and a skill invoked that way still gets its override below.
 Use other skills offered by the harness (outside these folders) only when the
 user asks for them by name.
 
+## Reading runbot.odoo.com pages
+
+Runbot HTML pages are not accessible to bots, use the JSON API instead. For
+most pages, insert `/api` after `/runbot`:
+
+API documentation: https://runbot.odoo.com/runbot/api
+
+When given a link with both a batch and build, focus on the build, the parent
+and child. Only check the batch if more context is needed.
+
+- `https://runbot.odoo.com/runbot/build/<id>` → `https://runbot.odoo.com/runbot/api/build/<id>`
+- `https://runbot.odoo.com/runbot/batch/.../build/<id>` → `https://runbot.odoo.com/runbot/api/build/<id>`
+- `https://runbot.odoo.com/runbot/batch/<id>` → `https://runbot.odoo.com/runbot/api/batch/<id>`
+- `https://runbot.odoo.com/.../error/<id>` → `https://runbot.odoo.com/runbot/api/error/<id>`
+
 ## Local agent directories
 
 The project root may also have `.agents/`, `.claude/` or `.codex/`, for
