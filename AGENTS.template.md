@@ -26,6 +26,7 @@ Other kit files refer to these values by name.
 | `pos-agent-kit/agents/` | POS, POS test, and worktree agents | kit |
 | `pos-agent-kit/overrides/` | Local changes to community skills | kit |
 | `pos-agent-kit/scripts/` | Helper scripts used by kit skills | kit |
+| `pos-agent-kit/docs/owl/` | Owl 3 API reference for coding agents | upstream copy, never edited |
 
 ## Routing
 
@@ -47,6 +48,19 @@ none of these files.
   [odoo-pos](pos-agent-kit/skills/odoo-pos/SKILL.md) skill. For an explanation
   it is the only file needed; the POS agents also use it to trace a bug or
   feature before changing code.
+- **Owl code** (writing or changing JavaScript or Owl templates under
+  `static/`, in any module): check the Owl version of the checkout with
+  `grep -m1 -o 'version = "[^"]*"' addons/web/static/lib/owl/owl.js` (in the
+  community repository). If it starts with `3.`, also read
+  [pos-agent-kit/docs/owl/owl.llm.md](pos-agent-kit/docs/owl/owl.llm.md),
+  section 1 first. On Owl 2, never read it: its forms do not exist there.
+  - It may describe a newer Owl than the bundled one: the checkout's
+    `addons/web/static/lib/owl/owl.d.ts` decides exact signatures.
+  - It covers plain Owl. For Odoo conventions (`env` and services, still used
+    through the compatibility layer; the POS store; file layout),
+    `odoo-web-guidelines` and the surrounding code win. Write new code in
+    the Owl 3 forms, but do not redesign existing code as Owl plugins unless
+    the task asks for it.
 - **Commits, branch names, pull requests** (any module): use the community
   `odoo-git` skill with its override (see *Overrides of community skills*).
   A request that only asks for a commit message, branch name or PR text needs

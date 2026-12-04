@@ -11,6 +11,10 @@ All notable changes to this project are documented here. The format follows
 - `AGENTS.template.md`: a *Reading runbot.odoo.com pages* section, mapping
   runbot build, batch and error links to the JSON API, since the HTML pages
   are not accessible to bots.
+- `docs/owl/owl.llm.md`: the Owl 3 reference for coding agents (copy of the
+  v3.0.0-beta.2 release asset, origin and refresh steps in
+  `docs/owl/SOURCE.md`), with an *Owl code* routing rule in
+  `AGENTS.template.md` that loads it only on Owl 3 checkouts.
 
 ### Changed
 
