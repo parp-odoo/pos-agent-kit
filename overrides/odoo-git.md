@@ -7,6 +7,19 @@ skill first, then apply these rules. Where they conflict, these rules win.
 The community skill is not copied into this kit, so upstream updates reach you
 when you pull `community/`. Keep only the differences here.
 
+## Commit message header
+
+Replaces the several-modules part of the scope bullet in *Header*, for a
+commit touching more than one PoS module (`point_of_sale`, `pos_*`):
+
+- Use `pos*` as the scope: `[FIX] pos*: price combo with free choices`, not
+  `[FIX] point_of_sale, pos_loyalty:` or `[FIX] point_of_sale, *:`.
+- Make the first line of the body `*: ` followed by every module the commit
+  changes, then a blank line:
+  `*: point_of_sale, pos_loyalty, pos_self_order`.
+- Do not repeat the list elsewhere in the message (no `Modules:` line at the
+  bottom).
+
 ## Commit message body
 
 Addition to *Body*:
