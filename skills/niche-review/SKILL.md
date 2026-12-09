@@ -125,15 +125,84 @@ full review).
 
 ### 5. Report
 
-Most likely to be flagged again first:
+Use exactly this layout, in this order. Omit a section only when it says so.
 
-```
-<path>:<line> — <what is wrong, one sentence>
-  Past comment: @reviewer on <repo>#<pr> "<short quote>" <url>  (×N similar)
-  Fix: <concrete change, or a suggestion block>
+#### 5.1 Header
+
+```markdown
+## Niche review — <target: branch / commit / PR url>
+
+| | |
+| --- | --- |
+| Base → head | `<base sha7>` → `<head sha7>` (<repos touched>) |
+| Files / modules | <n> files in <module, module…> |
+| Feedback data | synced <synced_at date> (<n> days ago<, ⚠ older than 30 days>) · lessons <source_synced_at date> |
+| Past threads matched | <n> exact-file, <n> same-name, <n> same-module |
+| Verdict | 🔴 <n> high · 🟠 <n> medium · 🟡 <n> low — <one-line overall call, e.g. "fix 2 items before pushing"> |
 ```
 
-Then a short section "Recurring rules checked, nothing found" listing the
-recurring rules that applied to this diff and passed, so the user knows
-they were covered. Do not edit code unless asked; when asked to fix, apply
-the fixes and re-run step 4 on the changed hunks.
+#### 5.2 Findings
+
+Group by likelihood of being flagged again, one `###` heading per level
+(skip empty levels):
+
+- **🔴 High**: a **(recurring)** rule, or the same reviewer already flagged
+  the same construct in this file or directory.
+- **🟠 Medium**: a rule seen once or twice, or a match on a same-name file /
+  same module.
+- **🟡 Low**: a looser match (same scope, different module, or the past
+  remark was a suggestion that was not applied).
+
+Within a level, order by file then line. Number findings across levels
+(`N1`, `N2`, …) so the user can say "fix N1 and N3". Each finding:
+
+~~~markdown
+**N1 · `<path>:<line>` — <what is wrong, one sentence>**
+- **Rule:** <lessons.md rule, verbatim> (<scope>, ×<count>)
+- **Past comment:** @<reviewer> on <repo>#<pr>: "<short quote>" — [link](<url>)<; +N similar: [2](url) [3](url)>
+- **In this diff:**
+  ```<lang>
+  <the 1–5 offending lines>
+  ```
+- **Fix:**
+  ```<lang>
+  <the corrected lines, or a one-line instruction when no code applies>
+  ```
+~~~
+
+For findings on commit messages or the PR itself, use `commit <sha7>` or
+`PR description` in place of `<path>:<line>`.
+
+#### 5.3 Summary table
+
+Only when there are 3 or more findings:
+
+```markdown
+| # | Level | Location | Issue | Reviewer |
+| --- | --- | --- | --- | --- |
+| N1 | 🔴 | `path:line` | <≤8 words> | @login |
+```
+
+#### 5.4 Recurring rules checked, nothing found
+
+The recurring rules whose scope applied to this diff and passed, so the
+user knows they were covered:
+
+```markdown
+- ✅ <rule> (<scope>, ×<count>)
+```
+
+#### 5.5 Not covered
+
+One line each, omit the section if empty: files whose type has no lessons
+and no past threads, and repositories that could not be diffed. If the user
+also asked for a full review, put its findings in a separate
+`## General review` section after this one, never mixed with the niche
+findings.
+
+If there are no findings at all, still print 5.1 (verdict
+"✅ nothing your reviewers flagged before"), 5.4 and 5.5.
+
+Do not edit code unless asked; when asked to fix, apply the fixes and re-run
+step 4 on the changed hunks, then reprint the report with each fixed
+finding marked `~~N1~~ fixed`.
