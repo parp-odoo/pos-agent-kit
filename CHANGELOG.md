@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
 ### Added
 
 - `skills/handle-fw-port/`: fix a forward-port made by the forward-port
@@ -28,6 +30,12 @@ All notable changes to this project are documented here. The format follows
   experience, its skills in the Claude Code `/` menu (`docs/skills.gif`,
   recorded by `docs/record_skills.py`). The install GIF and its script
   `docs/demo.sh` are removed.
+- `overrides/odoo-git.md`: a commit touching several PoS modules uses the
+  `pos*` scope in its header and lists the modules on a first `*: ` body
+  line.
+- `niche-review`: the report has a fixed layout (header table, findings
+  grouped by how likely they are to come back and numbered, summary table,
+  rules that passed, what was not covered).
 
 ## [1.0.0] - 2026-11-29
 
@@ -56,5 +64,6 @@ First public release.
 - Simplified the install and README; removed the unused `github_login`
   setting.
 
-[Unreleased]: https://github.com/parp-odoo/pos-agent-kit/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/parp-odoo/pos-agent-kit/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/parp-odoo/pos-agent-kit/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/parp-odoo/pos-agent-kit/releases/tag/v1.0.0
