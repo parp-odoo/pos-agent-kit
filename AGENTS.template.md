@@ -22,7 +22,7 @@ Other kit files refer to these values by name.
 | Path | What | Source |
 | --- | --- | --- |
 | `community/skills/` | Community Odoo skills | upstream, never edited |
-| `pos-agent-kit/skills/` (`odoo-pos`, `niche-review`) | POS kit skills | kit |
+| `pos-agent-kit/skills/` (`odoo-pos`, `niche-review`, `handle-fw-port`, `handle-conflicts`) | Kit skills | kit |
 | `pos-agent-kit/agents/` | POS, POS test, and worktree agents | kit |
 | `pos-agent-kit/overrides/` | Local changes to community skills | kit |
 | `pos-agent-kit/scripts/` | Helper scripts used by kit skills | kit |
@@ -65,6 +65,13 @@ none of these files.
   `odoo-git` skill with its override (see *Overrides of community skills*).
   A request that only asks for a commit message, branch name or PR text needs
   nothing else, even for a POS module.
+- **Forward-ports** (a `-fw` branch or forward-port PR made by the
+  forward-port bot, with conflicts or needing adaptation to its target
+  version): use the
+  [handle-fw-port](pos-agent-kit/skills/handle-fw-port/SKILL.md) skill.
+- **Rebase conflicts** (rebasing your own branch, one or several, onto its
+  base and resolving the conflicts): use the
+  [handle-conflicts](pos-agent-kit/skills/handle-conflicts/SKILL.md) skill.
 - **Niche review** (checking a change against review comments received
   before): use the [niche-review](pos-agent-kit/skills/niche-review/SKILL.md)
   skill. It works offline; never run the fetch script yourself. The user

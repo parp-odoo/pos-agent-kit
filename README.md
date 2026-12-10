@@ -26,6 +26,8 @@ place, never copied) with Claude Code, Codex or any agent that reads `AGENTS.md`
 | `agents/` | `POS_AGENT`, `POS_TEST_AGENT`, `WORKTREE_AGENT` |
 | `skills/odoo-pos/` | POS frontend/backend flow tracing |
 | `skills/niche-review/` | Review against comments you received before |
+| `skills/handle-fw-port/` | Fix and push forward-ports made by the forward-port bot |
+| `skills/handle-conflicts/` | Rebase your branches onto their base and resolve conflicts |
 | `overrides/` | Your changes to community skills (`odoo-git.md`, `comments.md`) |
 | `scripts/pr_review_comments/` | Fetch/query PR review comments for niche-review |
 | `tests/smoke.sh` | Install smoke test (run by CI) |

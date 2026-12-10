@@ -28,7 +28,7 @@ agents="$PROJECT/AGENTS.md"
 grep -q '`odoo_handle` | `smoke`' "$agents" || fail "handle not set"
 grep -q "\`project_root\` | \`$PROJECT\`" "$agents" || fail "project_root not set"
 ! grep -q '_value>' "$agents" || fail "placeholder left in AGENTS.md"
-for s in odoo-git odoo-guidelines odoo-pos niche-review; do
+for s in odoo-git odoo-guidelines odoo-pos niche-review handle-fw-port handle-conflicts; do
     [ -f "$HOME/.claude/skills/$s/SKILL.md" ] || fail "skill /$s not linked"
 done
 

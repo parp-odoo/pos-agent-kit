@@ -8,6 +8,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `skills/handle-fw-port/`: fix a forward-port made by the forward-port
+  bot (conflict markers, code moved on the target version, new tests on the
+  target's helpers), amend the single fw commit and force-push it back.
+- `skills/handle-conflicts/`: rebase your own branches onto their base,
+  keeping the same commits and messages, folding fixes into their own commit
+  and force-pushing the same branch; one subagent per branch for several.
 - `AGENTS.template.md`: a *Reading runbot.odoo.com pages* section, mapping
   runbot build, batch and error links to the JSON API, since the HTML pages
   are not accessible to bots.
